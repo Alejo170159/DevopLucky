@@ -9,6 +9,7 @@ import { NestFactory } from '@nestjs/core';
 // Importa AppModule, el módulo raíz que agrupa todos los módulos de la aplicación
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 // Importa express y path/fs para servir la carpeta pública de imágenes subidas (uploads/)
 import * as express from 'express';
 import * as fs from 'fs';
@@ -26,6 +27,16 @@ async function bootstrap(): Promise<void> {
   app.setGlobalPrefix('api');
   // Registra el filtro global de excepciones para evitar fuga de stack traces o SQL
   app.useGlobalFilters(new AllExceptionsFilter());
+
+  // Configuro la documentación interactiva de Swagger en /api/docs
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('API Fundación Lucky Bienestar Animal')
+    .setDescription('API REST modular bajo Arquitectura de 6 Capas y autenticación Bearer JWT.')
+    .setVersion('1.0')
+    .addBearerAuth()
+    .build();
+  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup('api/docs', app, document);
 
   // Aumenta el límite de payload JSON/URL-encoded a 20MB para permitir imágenes en Base64
   app.use(express.json({ limit: '20mb' }));

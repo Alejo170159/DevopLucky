@@ -34,6 +34,9 @@ import { AdoptionRequest, Animal, ContactMessage, Donation, SiteConfig } from '.
             <button type="button" (click)="activeTab = 'mensajes'" [class]="activeTab === 'mensajes' ? 'm3-btn-tonal' : 'm3-desktop-nav-link'" style="justify-content:flex-start;width:100%;">
               <span class="material-symbols-outlined">mail</span><span>Mensajes ({{ messages.length }})</span>
             </button>
+            <button type="button" (click)="activeTab = 'auditoria'; loadAudit()" [class]="activeTab === 'auditoria' ? 'm3-btn-tonal' : 'm3-desktop-nav-link'" style="justify-content:flex-start;width:100%;">
+              <span class="material-symbols-outlined">history</span><span>Auditoría</span>
+            </button>
             <a routerLink="/admin/mascotas" class="m3-desktop-nav-link" style="justify-content:flex-start;">
               <span class="material-symbols-outlined">pets</span><span>Animales</span>
             </a>
@@ -181,6 +184,7 @@ import { AdoptionRequest, Animal, ContactMessage, Donation, SiteConfig } from '.
               <button type="button" (click)="filterStatus = 'Pendiente de verificación'" [class]="filterStatus === 'Pendiente de verificación' ? 'm3-btn-filled' : 'm3-btn-tonal'" style="padding:0.35rem 0.9rem;font-size:0.8rem;">Pendientes</button>
               <button type="button" (click)="filterStatus = 'Aprobada'" [class]="filterStatus === 'Aprobada' ? 'm3-btn-filled' : 'm3-btn-tonal'" style="padding:0.35rem 0.9rem;font-size:0.8rem;">Aprobados</button>
               <button type="button" (click)="filterStatus = 'Rechazada'" [class]="filterStatus === 'Rechazada' ? 'm3-btn-filled' : 'm3-btn-tonal'" style="padding:0.35rem 0.9rem;font-size:0.8rem;">Rechazados</button>
+              <button type="button" (click)="exportDonationsCsv()" class="m3-btn-outlined" style="padding:0.35rem 0.9rem;font-size:0.8rem;">Exportar CSV</button>
             </div>
           </div>
 
@@ -248,6 +252,28 @@ import { AdoptionRequest, Animal, ContactMessage, Donation, SiteConfig } from '.
             </table>
           </div>
         }
+
+        @if (activeTab === 'auditoria') {
+          <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:1rem;">Auditoría / Actividad</h2>
+          <div class="m3-table-wrapper">
+            <table class="m3-table">
+              <thead>
+                <tr><th>Administrador</th><th>Acción</th><th>Módulo</th><th>Detalle</th><th>Fecha</th></tr>
+              </thead>
+              <tbody>
+                @for (a of auditLogs; track a['id']) {
+                  <tr>
+                    <td style="font-weight:700;">{{ a['actorCorreo'] }}</td>
+                    <td>{{ a['accion'] }}</td>
+                    <td>{{ a['entidad'] }}</td>
+                    <td>{{ a['detalle'] || '—' }}</td>
+                    <td>{{ a['fecha'] }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
       </div>
 
       @if (previewItem) {
@@ -297,7 +323,8 @@ export class AdminDashboardComponent implements OnInit {
   private readonly router = inject(Router);
   readonly auth = inject(AuthService);
 
-  activeTab: 'resumen' | 'cms' | 'mensajes' = 'resumen';
+  activeTab: 'resumen' | 'cms' | 'mensajes' | 'auditoria' = 'resumen';
+  auditLogs: Record<string, unknown>[] = [];
   searchTerm = '';
   filterStatus = 'Todos';
   filterType = 'Todos';
@@ -328,6 +355,25 @@ export class AdminDashboardComponent implements OnInit {
     this.loadData();
     this.toastMessage = 'Datos actualizados desde PostgreSQL';
     setTimeout(() => (this.toastMessage = ''), 2500);
+  }
+
+  loadAudit(): void {
+    this.api.getAuditLogs().subscribe((logs) => (this.auditLogs = logs));
+  }
+
+  /** Exporta los aportes filtrados a CSV UTF-8 con BOM para Excel. */
+  exportDonationsCsv(): void {
+    const header = 'ID,Donante,Correo,Tipo,Monto,Metodo,Estado,Fecha\n';
+    const rows = this.filteredDonations
+      .map((d) => `${d.id},"${d.donante || 'Anónimo'}","${d.correo}","${d.plan || d.tipo}",${d.monto},"${d.metodo || 'Transferencia'}","${d.estado || 'Pendiente'}","${d.fecha}"`)
+      .join('\n');
+    const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `reporte-aportes-lucky-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   goTo(route: string): void {

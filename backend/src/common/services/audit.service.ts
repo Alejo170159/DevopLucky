@@ -37,4 +37,12 @@ export class AuditService implements OnModuleInit {
       [actorCorreo, accion, entidad, entidadId ?? null, detalle ?? null],
     );
   }
+
+  /** Aquí obtengo los últimos 50 registros de auditoría para mostrarlos en el panel Admin. */
+  async findAll(): Promise<Record<string, unknown>[]> {
+    const res = await this.db.query(
+      'SELECT id, actor_correo AS "actorCorreo", accion, entidad, entidad_id AS "entidadId", detalle, fecha::text FROM audit_logs ORDER BY id DESC LIMIT 50',
+    );
+    return res.rows;
+  }
 }

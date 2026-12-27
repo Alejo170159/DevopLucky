@@ -211,6 +211,14 @@ export class ApiService {
     return this.http.patch<{ message: string }>(`${this.baseUrl}/auth/cambiar-password`, payload);
   }
 
+  /** Obtiene los logs de auditoría administrativa (solo admin). */
+  getAuditLogs(): Observable<Record<string, unknown>[]> {
+    const headers = new HttpHeaders({
+      Authorization: 'Bearer mock-jwt-token-lucky-admin-2026',
+    });
+    return this.http.get<Record<string, unknown>[]>(`${this.baseUrl}/audit`, { headers });
+  }
+
   /** Sube una imagen al servidor NestJS (backend/uploads/) y retorna su URL pública. */
   uploadImage(filename: string, dataUrl: string): Observable<{ url: string }> {
     const headers = new HttpHeaders({
