@@ -1,0 +1,12 @@
+# En este .dockerignore excluyo carpetas pesadas y secretos para acelerar el build y proteger mis credenciales
+node_modules
+backend/node_modules
+frontend/node_modules
+dist
+backend/dist
+frontend/dist
+.git
+.env
+backend/.env
+*.log
+backend/uploads

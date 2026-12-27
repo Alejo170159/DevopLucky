@@ -1,0 +1,931 @@
+/**
+ * Hoja de estilos global de la aplicación Angular basada en Material Design 3 (M3).
+ * Define tokens de color tonales, elevación por color (sin sombras pesadas),
+ * formas redondeadas tipo píldora, FAB squircle y barra de navegación inferior M3.
+ */
+
+:root {
+  /* Paleta tonal M3 Expressive perfeccionada (misma base naranja #e65100, mayor contraste WCAG) */
+  --md-sys-color-primary: #e65100;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffe4d4;
+  --md-sys-color-on-primary-container: #3d1400;
+
+  /* Color secundario cálido para botones tonales y estados hover */
+  --md-sys-color-secondary: #765848;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #fff0e6;
+  --md-sys-color-on-secondary-container: #33180a;
+
+  /* Color terciario ámbar suave para acentos */
+  --md-sys-color-tertiary-container: #ffe6c7;
+  --md-sys-color-on-tertiary-container: #2e1a00;
+
+  /* Colores de estado M3 (error, éxito, advertencia) */
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-success-container: #d8f5e0;
+  --md-sys-color-on-success-container: #0c3b1e;
+  --md-sys-color-warning-container: #ffecd1;
+  --md-sys-color-on-warning-container: #4a2800;
+
+  /* Superficies tonales limpias (fondo marfil cálido + tarjetas blancas nítidas) */
+  --md-sys-color-surface: #fffcf9;
+  --md-sys-color-surface-container-low: #ffffff;
+  --md-sys-color-surface-container: #faf2ec;
+  --md-sys-color-surface-container-high: #f3e7de;
+  --md-sys-color-on-surface: #231915;
+  --md-sys-color-on-surface-variant: #5c4b43;
+  --md-sys-color-outline: #8c776d;
+  --md-sys-color-outline-variant: #eadbd1;
+
+  /* Radios de esquina M3 */
+  --md-sys-shape-pill: 9999px;
+  --md-sys-shape-card: 20px;
+  --md-sys-shape-sheet: 28px;
+  --md-sys-shape-fab: 16px;
+}
+
+/* Reset y tipografía base legible */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Roboto', sans-serif;
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  line-height: 1.6;
+}
+
+/* Contenedor principal con espaciado amplio */
+.m3-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Tarjetas M3: elevación por tonalidad de superficie sin sombras pesadas */
+.m3-card {
+  background-color: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-card);
+  padding: 1.5rem;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.m3-card:hover {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+/* Botones principales tipo píldora (cápsula) */
+.m3-btn-filled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: none;
+  border-radius: var(--md-sys-shape-pill);
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.m3-btn-filled:hover {
+  filter: brightness(1.08);
+}
+
+/* Botón tonal secundario tipo píldora */
+.m3-btn-tonal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border: none;
+  border-radius: var(--md-sys-shape-pill);
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Campos de texto y búsqueda tipo píldora */
+.m3-input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--md-sys-shape-pill);
+  border: 1px solid var(--md-sys-color-outline);
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.m3-input:focus {
+  border-color: var(--md-sys-color-primary);
+  border-width: 2px;
+}
+
+.m3-textarea {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border-radius: 20px;
+  border: 1px solid var(--md-sys-color-outline);
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+/* Botón de Acción Flotante (FAB) M3: forma squircle con color de contenedor terciario suave */
+.m3-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--md-sys-shape-fab);
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  z-index: 90;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.m3-fab:hover {
+  transform: translateY(-2px);
+}
+
+/* Barra de navegación inferior M3 con indicador de píldora */
+.m3-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background-color: var(--md-sys-color-surface-container);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+}
+
+.m3-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.m3-nav-pill {
+  width: 64px;
+  height: 32px;
+  border-radius: var(--md-sys-shape-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+/* Estado activo: óvalo relleno (indicador de píldora) y texto con mayor peso */
+.m3-nav-item.active {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 700;
+}
+
+.m3-nav-item.active .m3-nav-pill {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Botón outlined tipo píldora M3 */
+.m3-btn-outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-pill);
+  padding: 0.7rem 1.4rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.m3-btn-outlined:hover {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+/* Botón tonal de error/peligro tipo píldora M3 */
+.m3-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border: none;
+  border-radius: var(--md-sys-shape-pill);
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.m3-btn-danger:hover {
+  filter: brightness(0.95);
+}
+
+/* Chips/badges tipo píldora para estados */
+.m3-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--md-sys-shape-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.m3-chip-success {
+  background-color: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-on-success-container);
+}
+
+.m3-chip-warning {
+  background-color: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-warning-container);
+}
+
+.m3-chip-neutral {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Tabla M3 con elevación tonal por color */
+.m3-table-wrapper {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-card);
+  overflow-x: auto;
+}
+
+.m3-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.m3-table thead tr {
+  background-color: var(--md-sys-color-surface-container);
+  text-align: left;
+}
+
+.m3-table th,
+.m3-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.m3-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Enlace limpio M3 sin subrayado por defecto */
+.m3-link {
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.m3-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   ANIMACIONES Y MOVIMIENTO MATERIAL DESIGN 3 (M3)
+   Curva estándar de aceleración natural: cubic-bezier(0.2, 0, 0, 1)
+   ========================================================================== */
+:root {
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-duration-short: 180ms;
+  --md-sys-motion-duration-medium: 320ms;
+}
+
+/* Animación de entrada para vistas/pantallas: fade-in + desplazamiento de 16px hacia arriba */
+@keyframes m3PageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación escalonada (stagger) para tarjetas, listas y filas de tablas */
+@keyframes m3CardStagger {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Animación de expansión tipo píldora al activar un ítem en la barra inferior */
+@keyframes m3PillPop {
+  from {
+    transform: scaleX(0.55);
+    opacity: 0.6;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.m3-page {
+  animation: m3PageEnter 400ms var(--md-sys-motion-easing-standard) both;
+}
+
+/* Aplicación automática de entrada escalonada en tarjetas y filas de tabla */
+.m3-card,
+.m3-table tbody tr {
+  animation: m3CardStagger 380ms var(--md-sys-motion-easing-standard) both;
+}
+
+.m3-card:nth-child(1), .m3-table tbody tr:nth-child(1) { animation-delay: 40ms; }
+.m3-card:nth-child(2), .m3-table tbody tr:nth-child(2) { animation-delay: 90ms; }
+.m3-card:nth-child(3), .m3-table tbody tr:nth-child(3) { animation-delay: 140ms; }
+.m3-card:nth-child(4), .m3-table tbody tr:nth-child(4) { animation-delay: 190ms; }
+.m3-card:nth-child(5), .m3-table tbody tr:nth-child(5) { animation-delay: 240ms; }
+.m3-card:nth-child(6), .m3-table tbody tr:nth-child(6) { animation-delay: 290ms; }
+
+.m3-nav-item.active .m3-nav-pill {
+  animation: m3PillPop 280ms var(--md-sys-motion-easing-standard) both;
+}
+
+/* ==========================================================================
+   ESTADOS INTERACTIVOS OBLIGATORIOS: REPOSO, INTERACCIÓN (HOVER/FOCUS) Y REACCIÓN (ACTIVE/RIPPLE)
+   ========================================================================== */
+
+/* Estado base común para botones, FAB y enlaces de acción */
+.m3-btn-filled,
+.m3-btn-tonal,
+.m3-btn-outlined,
+.m3-btn-danger,
+.m3-fab {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    filter var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+/* Capa de onda (Ripple) M3 al presionar */
+.m3-btn-filled::after,
+.m3-btn-tonal::after,
+.m3-btn-outlined::after,
+.m3-btn-danger::after,
+.m3-fab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 10%, transparent 10.01%);
+  background-repeat: no-repeat;
+  background-position: 50%;
+  transform: scale(10);
+  opacity: 0;
+  transition: transform 0.45s var(--md-sys-motion-easing-standard), opacity 0.6s ease;
+  pointer-events: none;
+}
+
+/* Estado de Interacción (Hover): capa tonal naranja sutil y elevación leve */
+.m3-btn-filled:hover,
+.m3-btn-tonal:hover,
+.m3-btn-outlined:hover,
+.m3-btn-danger:hover,
+.m3-fab:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(230, 81, 0, 0.16);
+}
+
+/* Estado de Interacción (Focus-Visible): anillo accesible para teclado */
+.m3-btn-filled:focus-visible,
+.m3-btn-tonal:focus-visible,
+.m3-btn-outlined:focus-visible,
+.m3-btn-danger:focus-visible,
+.m3-fab:focus-visible,
+.m3-nav-item:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Estado de Reacción (Active / Press): respuesta táctil inmediata (scale 0.95) + onda */
+.m3-btn-filled:active,
+.m3-btn-tonal:active,
+.m3-btn-outlined:active,
+.m3-btn-danger:active,
+.m3-fab:active {
+  transform: scale(0.95);
+}
+
+.m3-btn-filled:active::after,
+.m3-btn-tonal:active::after,
+.m3-btn-outlined:active::after,
+.m3-btn-danger:active::after,
+.m3-fab:active::after {
+  transform: scale(0);
+  opacity: 0.45;
+  transition: 0s;
+}
+
+/* Estados interactivos en tarjetas M3 */
+.m3-card {
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.m3-card:hover {
+  border-color: var(--md-sys-color-outline);
+}
+
+/* Estados interactivos en campos de formulario */
+.m3-input,
+.m3-textarea {
+  transition:
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.m3-input:focus-visible,
+.m3-textarea:focus-visible {
+  box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.18);
+}
+
+/* Transición fluida del indicador de píldora en la barra de navegación inferior */
+.m3-nav-pill {
+  transition:
+    background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.m3-nav-item:hover .m3-nav-pill {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.m3-nav-item:active .m3-nav-pill {
+  transform: scale(0.94);
+}
+
+/* ==========================================================================
+   EVOLUCIÓN M3 EXPRESSIVE (FORMAS CONTRASTANTES, MOVIMIENTO Y TIPOGRAFÍA)
+   Mantiene exactamente la paleta naranja original y elevación tonal.
+   ========================================================================== */
+:root {
+  /* Curva expresiva con rebote sutil para interacciones táctiles */
+  --md-sys-motion-easing-expressive: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --md-sys-shape-expressive: 28px;
+}
+
+/* Tipografía expresiva con jerarquía clara y adaptable (responsive) */
+h1, .m3-display-title {
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* Morfología expresiva en el FAB squircle al interactuar */
+.m3-fab {
+  transition:
+    transform 260ms var(--md-sys-motion-easing-expressive),
+    border-radius 260ms var(--md-sys-motion-easing-expressive),
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.m3-fab:hover {
+  border-radius: 24px;
+  transform: translateY(-3px) scale(1.04);
+}
+
+.m3-fab:active {
+  border-radius: 14px;
+  transform: scale(0.93);
+}
+
+/* Elevación tonal expresiva en tarjetas clicables al pasar el cursor */
+.m3-card:hover {
+  transform: translateY(-2px);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+/* Adaptación responsive para pantallas móviles */
+@media (max-width: 640px) {
+  .m3-page {
+    padding: 1.25rem 1rem;
+  }
+
+  .m3-card {
+    border-radius: 16px;
+    padding: 1.15rem;
+  }
+}
+
+/* ==========================================================================
+   BARRA DE NAVEGACIÓN INFERIOR FLOTANTE "PÍLDORA LÍQUIDA" (GOOEY SVG)
+   ========================================================================== */
+.m3-liquid-nav {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 32px));
+  height: 64px;
+  background-color: #201a17;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding: 0 4px;
+  z-index: 100;
+  box-shadow: 0 10px 28px rgba(32, 26, 23, 0.28);
+}
+
+/* Capa donde se aplica el filtro SVG #goo para fusionar las dos gotas naranjas */
+.m3-goo-layer {
+  position: absolute;
+  inset: 0;
+  filter: url(#goo);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Gota principal y cola elástica con distinto delay para crear el estiramiento líquido */
+.m3-goo-head,
+.m3-goo-tail {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 46px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff6d00, #e65100);
+}
+
+.m3-goo-head {
+  width: 64px;
+  transition: left 420ms var(--md-sys-motion-easing-standard);
+}
+
+.m3-goo-tail {
+  width: 44px;
+  transition: left 520ms var(--md-sys-motion-easing-standard) 65ms;
+}
+
+/* Ítems en capa superior (z-index: 2) para mantener íconos y texto nítidos */
+.m3-liquid-item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.7rem;
+  font-weight: 500;
+  transition: color 220ms var(--md-sys-motion-easing-standard), transform 180ms var(--md-sys-motion-easing-standard);
+}
+
+.m3-liquid-item.active {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.m3-liquid-item:active {
+  transform: scale(0.93);
+}
+
+.m3-liquid-icon {
+  font-size: 21px;
+}
+
+/* ==========================================================================
+   MEJORA PREMIUM M3 EXPRESSIVE: GLASSMORPHISM 3D, SPLASH Y MICRO-ANIMACIONES
+   ========================================================================== */
+
+/* Botón principal (.m3-btn-filled) con degradado cálido, relieve interno y resorte */
+.m3-btn-filled {
+  background: linear-gradient(135deg, #ff7a1a, #e65100);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(230, 81, 0, 0.28);
+  transition:
+    transform 240ms var(--md-sys-motion-easing-expressive),
+    box-shadow 240ms var(--md-sys-motion-easing-standard),
+    filter 200ms ease;
+}
+
+.m3-btn-filled:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 6px 18px rgba(230, 81, 0, 0.38);
+}
+
+/* Barra flotante con efecto glassmorphism y volumen 3D sutil */
+.m3-liquid-nav {
+  background: linear-gradient(180deg, rgba(44, 35, 31, 0.92), rgba(24, 19, 17, 0.96));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 14px 36px rgba(20, 14, 11, 0.45);
+}
+
+/* Píldora líquida naranja con brillo interior (glow) y resorte elástico */
+.m3-goo-head,
+.m3-goo-tail {
+  background: linear-gradient(135deg, #ff8a00, #e65100);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4), 0 4px 16px rgba(230, 81, 0, 0.55);
+}
+
+/* Onda concéntrica (splash/ripple) alrededor del ítem activo */
+@keyframes m3SplashRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.65);
+    opacity: 0;
+  }
+}
+
+.m3-liquid-item.active::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 138, 0, 0.65);
+  pointer-events: none;
+  animation: m3SplashRing 1.4s var(--md-sys-motion-easing-standard) infinite;
+}
+
+/* Micro-animación 1: Inicio (rebote vertical suave) */
+@keyframes m3AnimHome {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px) scale(1.08); }
+}
+
+/* Micro-animación 2: Animales (salto alegre con rotación) */
+@keyframes m3AnimPets {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  35% { transform: rotate(-10deg) translateY(-3px) scale(1.1); }
+  70% { transform: rotate(8deg) translateY(-1px); }
+}
+
+/* Micro-animación 3: Apadrinar (latido rítmico de corazón) */
+@keyframes m3AnimHeart {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.22); }
+  45% { transform: scale(1.05); }
+  65% { transform: scale(1.18); }
+}
+
+/* Micro-animación 4: Blog (inclinación suave de lectura) */
+@keyframes m3AnimBlog {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-6deg); }
+  60% { transform: rotate(6deg); }
+}
+
+/* Micro-animación 5: Perfil (asentimiento suave) */
+@keyframes m3AnimProfile {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.1); }
+}
+
+.m3-liquid-item.active .m3-icon-home,
+.m3-liquid-item:hover .m3-icon-home {
+  animation: m3AnimHome 0.9s var(--md-sys-motion-easing-expressive) infinite;
+}
+
+.m3-liquid-item.active .m3-icon-pets,
+.m3-liquid-item:hover .m3-icon-pets {
+  animation: m3AnimPets 1s var(--md-sys-motion-easing-expressive) infinite;
+}
+
+.m3-liquid-item.active .m3-icon-heart,
+.m3-liquid-item:hover .m3-icon-heart {
+  animation: m3AnimHeart 1.2s ease-in-out infinite;
+}
+
+.m3-liquid-item.active .m3-icon-blog,
+.m3-liquid-item:hover .m3-icon-blog {
+  animation: m3AnimBlog 1.1s ease-in-out infinite;
+}
+
+.m3-liquid-item.active .m3-icon-profile,
+.m3-liquid-item:hover .m3-icon-profile {
+  animation: m3AnimProfile 1s var(--md-sys-motion-easing-expressive) infinite;
+}
+
+/* ==========================================================================
+   NAVEGACIÓN DE ESCRITORIO (PC) M3 EXPRESSIVE + FOOTER INTEGRADO
+   ========================================================================== */
+.m3-desktop-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 251, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  padding: 0.65rem 1.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.m3-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--md-sys-color-on-surface);
+}
+
+.m3-brand-logo {
+  height: 42px;
+  width: 42px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.m3-brand-title {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.m3-desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-wrap: nowrap;
+}
+
+.m3-desktop-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--md-sys-shape-pill);
+  text-decoration: none;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition:
+    background-color 220ms var(--md-sys-motion-easing-standard),
+    color 220ms var(--md-sys-motion-easing-standard),
+    transform 180ms var(--md-sys-motion-easing-expressive);
+}
+
+.m3-desktop-nav-link:hover {
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  transform: translateY(-1px);
+}
+
+.m3-desktop-nav-link.active {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-weight: 700;
+}
+
+.m3-nav-icon {
+  font-size: 19px;
+}
+
+.m3-desktop-nav-link.active .m3-icon-home,
+.m3-desktop-nav-link:hover .m3-icon-home {
+  animation: m3AnimHome 0.9s var(--md-sys-motion-easing-expressive) infinite;
+}
+
+.m3-desktop-nav-link.active .m3-icon-pets,
+.m3-desktop-nav-link:hover .m3-icon-pets {
+  animation: m3AnimPets 1s var(--md-sys-motion-easing-expressive) infinite;
+}
+
+.m3-desktop-nav-link.active .m3-icon-heart,
+.m3-desktop-nav-link:hover .m3-icon-heart {
+  animation: m3AnimHeart 1.2s ease-in-out infinite;
+}
+
+.m3-desktop-nav-link.active .m3-icon-blog,
+.m3-desktop-nav-link:hover .m3-icon-blog {
+  animation: m3AnimBlog 1.1s ease-in-out infinite;
+}
+
+.m3-desktop-nav-link.active .m3-icon-profile,
+.m3-desktop-nav-link:hover .m3-icon-profile {
+  animation: m3AnimProfile 1s var(--md-sys-motion-easing-expressive) infinite;
+}
+
+.m3-header-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.m3-desktop-footer {
+  margin-top: 4rem;
+  background-color: var(--md-sys-color-surface-container);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  padding: 2rem 5%;
+}
+
+.m3-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   ICONOS ANIMADOS M3 EXPRESSIVE (GPS PULSE, UPLOAD FLOAT, CAMPANA)
+   ========================================================================== */
+@keyframes m3GpsPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+.m3-map-pin div {
+  animation: m3GpsPulse 1.6s var(--md-sys-motion-easing-expressive) infinite;
+}
+
+/* ==========================================================================
+   MODO OSCURO ELEGANTE (CHOCOLATE / CARBÓN CÁLIDO + NARANJA BRILLANTE)
+   ========================================================================== */
+body.dark-theme {
+  --md-sys-color-primary: #ff7a2f;
+  --md-sys-color-on-primary: #1a0b00;
+  --md-sys-color-primary-container: #4d2600;
+  --md-sys-color-on-primary-container: #ffdcc2;
+  --md-sys-color-secondary-container: #3a2b22;
+  --md-sys-color-on-secondary-container: #f8f1e7;
+  --md-sys-color-surface: #16120e;
+  --md-sys-color-surface-container-low: #261f18;
+  --md-sys-color-surface-container: #1e1813;
+  --md-sys-color-surface-container-high: #312820;
+  --md-sys-color-on-surface: #f8f1e7;
+  --md-sys-color-on-surface-variant: #c9beb0;
+  --md-sys-color-outline: #7a6a5d;
+  --md-sys-color-outline-variant: #3a3027;
+}
+
+body.dark-theme .m3-desktop-navbar {
+  background: rgba(22, 18, 14, 0.9);
+}

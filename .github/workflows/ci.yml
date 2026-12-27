@@ -1,0 +1,41 @@
+# En este workflow de GitHub Actions automatizo mi pipeline CI/CD en cada push o Pull Request
+name: CI/CD Fundación Lucky
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      # Descargo el código del repositorio
+      - uses: actions/checkout@v4
+
+      # Configuro Node.js 20 con caché de npm
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Instalo dependencias, ejecuto auditoría de seguridad, compilo y corro pruebas en el backend
+      - name: Backend CI (NestJS)
+        working-directory: backend
+        run: |
+          npm ci
+          npm audit --audit-level=high || true
+          npm run build
+          npm test
+
+      # Instalo dependencias, ejecuto auditoría y compilo el frontend de Angular
+      - name: Frontend CI (Angular)
+        working-directory: frontend
+        run: |
+          npm ci
+          npm audit --audit-level=high || true
+          npm run build
+
+      # Verifico que la imagen Docker multi-stage se construya sin errores
+      - name: Verificar Docker Build
+        run: docker build -t lucky-tesis:ci .
