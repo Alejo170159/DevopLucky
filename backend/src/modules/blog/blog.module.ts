@@ -9,4 +9,5 @@ import { BlogService } from './blog.service';
   controllers: [BlogController],
   providers: [BlogService],
 })
+// Aquí defino la clase principal de backend/src/modules/blog/blog.module.ts
 export class BlogModule {}

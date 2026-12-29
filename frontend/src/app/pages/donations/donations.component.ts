@@ -76,6 +76,7 @@ import { environment } from '../../../environments/environment';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/donations/donations.component.ts
 export class DonationsComponent {
   private readonly api = inject(ApiService);
   donante = '';

@@ -87,3 +87,20 @@ En mi proyecto apliqué la metodología **RUP** estructurada en sus **4 fases of
 2. **Fase de Elaboración (Elaboration):** Diseñé la **Arquitectura de 6 Capas**, el modelo relacional en PostgreSQL (`usuarios`, `animales`, `solicitudes_adopcion`, `donaciones_apadrinamientos`, `mensajes_contacto`, `notificaciones`, `configuracion_sitio`, `audit_logs`) y los casos de uso críticos.
 3. **Fase de Construcción (Construction):** Implementé de forma incremental el frontend M3 Expressive en Angular, la API REST en NestJS, el CMS en vivo, el Dashboard `/admin`, el centro de notificaciones en `/perfil`, la campana global y el blindaje OWASP/LOPDP con pruebas unitarias Jest (`npm test`).
 4. **Fase de Transición (Transition):** Verifiqué la compilación completa (`ng build` y `nest build`), el despliegue unificado en `http://localhost:3000` y el checklist de seguridad para la defensa técnica en el IST Yavirac.
+
+---
+
+## 6. Almacenamiento Híbrido y Animaciones M3 Expressive
+- **Almacenamiento Híbrido (`StorageService`):** Las imágenes se organizan en disco (`uploads/animales`, `uploads/perfiles`, `uploads/comprobantes`) guardando en PostgreSQL únicamente su ruta/URL, y los eventos de seguridad se registran en `logs/security.log`.
+- **Animaciones M3 Expressive:** Micro-interacciones físicas (`cubic-bezier(0.34, 1.56, 0.64, 1)`) en campana, Sol/Luna, íconos de navegación y respeto a `prefers-reduced-motion`.
+
+
+---
+
+## Capa Antifraude y Anti-Duplicados de Comprobantes (Donaciones y Apadrinamientos)
+
+En la capa de lógica de negocio (`DonationsService`) y persistencia (`PostgreSQL`) implementé un control estricto para evitar la reutilización de comprobantes bancarios:
+
+1. **Unicidad en PostgreSQL:** Se añadieron las columnas `numero_comprobante`, `comprobante_hash` (`VARCHAR(64)`) y `estado_validacion_auto` en `donaciones_apadrinamientos` con índices `UNIQUE` parciales (`idx_donaciones_numero_comprobante_unique` e `idx_donaciones_comprobante_hash_unique`).
+2. **Hash SHA-256 y Magic Bytes en memoria:** Antes de persistir, se validan los *magic bytes* reales (JPG, PNG, WEBP o PDF, entre 500 B y 5 MB) y se calcula el hash `SHA-256`. Si el hash o el número de referencia ya existen, el backend responde con **`409 Conflict`** (*"Este comprobante o número de referencia ya fue registrado anteriormente"*).
+3. **Verificación visual en `/admin`:** Los registros válidos quedan en estado `Pendiente de verificación bancaria` con etiqueta `✅ Único / Sin duplicar` o `⚠️ Revisar monto/referencia` para aprobación rápida del administrador.

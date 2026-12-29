@@ -20,6 +20,7 @@ import {
 @Injectable({
   providedIn: 'root',
 })
+// Aquí defino la clase principal de frontend/src/app/core/services/api.service.ts
 export class ApiService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = environment.apiUrl;

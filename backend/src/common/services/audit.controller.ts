@@ -7,6 +7,7 @@ import { AuditService } from './audit.service';
 import { AdminGuard } from '../guards/admin.guard';
 
 @Controller('audit')
+// Aquí defino la clase principal de backend/src/common/services/audit.controller.ts
 export class AuditController {
   constructor(private readonly auditService: AuditService) {}
 

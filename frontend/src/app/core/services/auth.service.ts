@@ -2,34 +2,34 @@
  * Servicio de autenticación y gestión de sesión en Angular.
  * Controla el usuario autenticado, su rol ('admin' o 'usuario') y el cierre de sesión.
  */
-// Importa Injectable y signal desde el núcleo de Angular para estado reactivo
+// Aquí importo Injectable y signal desde el núcleo de Angular para estado reactivo
 import { Injectable, signal } from '@angular/core';
-// Importa Router para redirigir al usuario al cerrar sesión
+// Aquí importo Router para redirigir al usuario al cerrar sesión
 import { Router } from '@angular/router';
-// Importa la interfaz AuthResponse desde los modelos compartidos
+// Aquí importo la interfaz AuthResponse desde los modelos compartidos
 import { AuthResponse } from '../models/animal.model';
 
-// Define el servicio como singleton disponible en toda la aplicación
+// Aquí defino el servicio como singleton disponible en toda la aplicación
 @Injectable({
   // Se registra en el inyector raíz de Angular
   providedIn: 'root',
 // Cierre de la configuración del decorador Injectable
 })
-// Exporta la clase AuthService
+// Aquí exporto la clase AuthService
 export class AuthService {
   // Clave usada en localStorage para persistir la sesión del usuario
   private readonly storageKey = 'lucky_user_session';
   // Señal reactiva que almacena el usuario actual o null si no hay sesión
   readonly currentUser = signal<AuthResponse['user'] | null>(this.loadStoredUser());
 
-  // Inyecta Router en el constructor para manejar redirecciones
+  // Aquí inyecto Router en el constructor para manejar redirecciones
   constructor(private readonly router: Router) {}
 
   /**
    * Lee la sesión guardada en localStorage al iniciar la aplicación.
    */
   private loadStoredUser(): AuthResponse['user'] | null {
-    // Obtiene el JSON guardado en localStorage
+    // Aquí obtengo el JSON guardado en localStorage
     const raw = localStorage.getItem(this.storageKey);
     // Si no existe sesión guardada, retorna null
     if (!raw) return null;
@@ -49,9 +49,9 @@ export class AuthService {
    * Guarda la sesión del usuario autenticado y actualiza la señal reactiva.
    */
   setSession(response: AuthResponse): void {
-    // Guarda el objeto usuario en localStorage
+    // Aquí guardo el objeto usuario en localStorage
     localStorage.setItem(this.storageKey, JSON.stringify(response.user));
-    // Actualiza la señal reactiva para que el navbar reaccione al instante
+    // Aquí actualizo la señal reactiva para que el navbar reaccione al instante
     this.currentUser.set(response.user);
   // Cierre de setSession
   }
@@ -60,7 +60,7 @@ export class AuthService {
    * Cierra la sesión actual, limpia localStorage y redirige al login.
    */
   logout(): void {
-    // Elimina la sesión almacenada en localStorage
+    // Aquí elimino la sesión almacenada en localStorage
     localStorage.removeItem(this.storageKey);
     // Limpia la señal reactiva (el botón Admin desaparece de inmediato)
     this.currentUser.set(null);

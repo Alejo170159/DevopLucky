@@ -35,6 +35,7 @@ import { ApiService } from '../../core/services/api.service';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/admin/add-animal.component.ts
 export class AddAnimalComponent {
   private readonly api = inject(ApiService);
   private readonly router = inject(Router);

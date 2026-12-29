@@ -1,14 +1,22 @@
-# Dependencias y compilaciones
+# Aquí excluyo mis dependencias y compilaciones para no subirlas a GitHub
+# Ignoro todas las carpetas node_modules del proyecto
 node_modules/
+# Ignoro las carpetas de código compilado
 dist/
+# Ignoro la caché de compilación de Angular
 .angular/
 
-# Variables de entorno con secretos
+# Aquí protejo mis variables de entorno con secretos y credenciales
+# Ignoro cualquier archivo .env con contraseñas o JWT_SECRET
 .env
+# Ignoro archivos de entorno locales específicos
 *.env.local
 
-# Archivos subidos localmente
+# Aquí excluyo los archivos subidos localmente por usuarios o pruebas
 backend/uploads/
 
-# Respaldos locales de PostgreSQL
+# Aquí excluyo los respaldos locales de PostgreSQL
 backups/
+
+# Aquí excluyo los registros de ejecución (logs)
+logs/

@@ -67,6 +67,7 @@ interface NominatimResult {
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/shared/components/quito-location-input/quito-location-input.component.ts
 export class QuitoLocationInputComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly search$ = new Subject<string>();

@@ -9,4 +9,5 @@ import { DonationsService } from './donations.service';
   controllers: [DonationsController],
   providers: [DonationsService],
 })
+// Aquí defino la clase principal de backend/src/modules/donations/donations.module.ts
 export class DonationsModule {}

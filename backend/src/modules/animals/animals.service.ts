@@ -21,6 +21,7 @@ export interface Animal {
 }
 
 @Injectable()
+// Aquí defino la clase principal de backend/src/modules/animals/animals.service.ts
 export class AnimalsService {
   constructor(private readonly db: DatabaseService) {}
 

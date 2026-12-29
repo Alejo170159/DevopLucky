@@ -78,14 +78,19 @@ import { environment } from '../../../environments/environment';
             <input type="text" [(ngModel)]="donante" name="donante" placeholder="Tu nombre completo" required class="m3-input" />
             <input type="email" [(ngModel)]="correo" name="correo" placeholder="Tu correo electrónico" required class="m3-input" />
             <input type="number" [(ngModel)]="monto" name="monto" placeholder="Monto mensual (mínimo $10)" min="10" required class="m3-input" />
-            <input type="text" [(ngModel)]="referencia" name="referencia" placeholder="N° de referencia de transferencia" required class="m3-input" />
+            <input type="text" [(ngModel)]="referencia" name="referencia" placeholder="N° de comprobante / referencia bancaria (obligatorio)" required class="m3-input" />
             <label style="border:2px dashed var(--md-sys-color-outline);border-radius:16px;padding:1rem;text-align:center;cursor:pointer;background:var(--md-sys-color-surface);">
               <input type="file" (change)="onFileSelected($event)" accept=".jpg,.jpeg,.png,.webp,.pdf" style="display:none;" />
               <span style="font-weight:600;color:var(--md-sys-color-primary);">
                 {{ comprobanteNombre || 'Subir comprobante (.jpg, .png, .webp, .pdf)' }}
               </span>
             </label>
-            <button type="submit" class="m3-btn-filled" style="width:100%;">Confirmar Apadrinamiento</button>
+            <button type="submit" [disabled]="submitting" class="m3-btn-filled" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;">
+              @if (submitting) {
+                <span class="m3-btn-spinner"></span>
+              }
+              <span>{{ submitting ? 'Validando comprobante...' : 'Confirmar Apadrinamiento' }}</span>
+            </button>
             <button type="button" (click)="payWithPayPal()" class="m3-btn-tonal" style="width:100%;background:#003087;color:#ffffff;">
               Pagar \${{ monto }} con PayPal
             </button>
@@ -93,11 +98,15 @@ import { environment } from '../../../environments/environment';
           @if (successMessage) {
             <p class="m3-chip m3-chip-success" style="margin-top:1rem;">{{ successMessage }}</p>
           }
+          @if (errorMessage) {
+            <p class="m3-chip m3-chip-warning" style="margin-top:1rem;color:#ba1a1a;">{{ errorMessage }}</p>
+          }
         </section>
       </div>
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/sponsorship/sponsorship.component.ts
 export class SponsorshipComponent {
   private readonly api = inject(ApiService);
 
@@ -114,6 +123,8 @@ export class SponsorshipComponent {
   referencia = '';
   comprobanteNombre = '';
   comprobanteData = '';
+  submitting = false;
+  errorMessage = '';
   copiedText = '';
   successMessage = '';
 
@@ -139,6 +150,7 @@ export class SponsorshipComponent {
 
   submitSponsorship(): void {
     if (this.monto < 10) return;
+    this.submitting = true;
     this.api
       .createDonation({
         donante: this.donante,
@@ -147,17 +159,23 @@ export class SponsorshipComponent {
         tipo: 'Apadrinamiento',
         plan: `${this.selectedPlan} ($${this.monto}/mes)`,
         referencia: this.referencia,
+        numeroComprobante: this.referencia,
         comprobanteNombre: this.comprobanteNombre || 'comprobante-adjunto',
         comprobanteData: this.comprobanteData,
-      })
+      } as any)
       .subscribe({
         next: () => {
-          this.successMessage = '¡Comprobante enviado! Estado: Pendiente de verificación.';
+          this.submitting = false;
+          this.successMessage = '¡Comprobante validado! Estado: Pendiente de verificación bancaria.';
           this.donante = '';
           this.correo = '';
           this.referencia = '';
           this.comprobanteNombre = '';
           this.comprobanteData = '';
+        },
+        error: (err) => {
+          this.submitting = false;
+          this.errorMessage = err?.error?.message || 'No pudimos registrar el comprobante. Verifica los datos e intenta nuevamente.';
         },
       });
   }

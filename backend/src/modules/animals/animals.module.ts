@@ -11,4 +11,5 @@ import { AnimalsService } from './animals.service';
   providers: [AnimalsService],
   exports: [AnimalsService],
 })
+// Aquí defino la clase principal de backend/src/modules/animals/animals.module.ts
 export class AnimalsModule {}

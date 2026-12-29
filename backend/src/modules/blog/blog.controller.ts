@@ -5,6 +5,7 @@ import { Controller, Get } from '@nestjs/common';
 import { BlogPost, BlogService } from './blog.service';
 
 @Controller('blog')
+// Aquí defino la clase principal de backend/src/modules/blog/blog.controller.ts
 export class BlogController {
   constructor(private readonly blogService: BlogService) {}
 

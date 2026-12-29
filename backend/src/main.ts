@@ -4,13 +4,14 @@
  * peticiones desde el frontend en Angular (http://localhost:4200) y levanta
  * la aplicación en el puerto configurado.
  */
-// Importa NestFactory para crear e inicializar la instancia del servidor NestJS
+// Aquí importo NestFactory para crear e inicializar la instancia del servidor NestJS
 import { NestFactory } from '@nestjs/core';
-// Importa AppModule, el módulo raíz que agrupa todos los módulos de la aplicación
+import { ValidationPipe } from '@nestjs/common';
+// Aquí importo AppModule, el módulo raíz que agrupa todos los módulos de la aplicación
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-// Importa express y path/fs para servir la carpeta pública de imágenes subidas (uploads/)
+// Aquí importo express y path/fs para servir la carpeta pública de imágenes subidas (uploads/)
 import * as express from 'express';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -20,12 +21,20 @@ import * as path from 'path';
  */
 // Declara la función principal bootstrap que arranca el servidor HTTP
 async function bootstrap(): Promise<void> {
-  // Crea la aplicación NestJS a partir del módulo raíz AppModule
+  // Aquí creo la aplicación NestJS a partir del módulo raíz AppModule
   const app = await NestFactory.create(AppModule);
 
-  // Establece el prefijo '/api' para todos los endpoints del backend
+  // Establezco el prefijo '/api' para todos los endpoints del backend
   app.setGlobalPrefix('api');
-  // Registra el filtro global de excepciones para evitar fuga de stack traces o SQL
+  // Activo ValidationPipe global para validar DTOs y rechazar propiedades no permitidas
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  );
+  // Registro el filtro global de excepciones para evitar fuga de stack traces o SQL
   app.useGlobalFilters(new AllExceptionsFilter());
 
   // Configuro la documentación interactiva de Swagger en /api/docs
@@ -54,7 +63,7 @@ async function bootstrap(): Promise<void> {
     next();
   });
 
-  // Asegura que exista la carpeta uploads/ y la expone públicamente en /uploads
+  // Aquí aseguro que exista la carpeta uploads/ y la expone públicamente en /uploads
   const uploadsDir = path.join(process.cwd(), 'uploads');
   if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { recursive: true });
@@ -73,10 +82,16 @@ async function bootstrap(): Promise<void> {
     });
   }
 
-  // Habilita CORS para permitir la comunicación con el frontend en Angular
+  // Habilito CORS restringido al dominio configurado en FRONTEND_URL y orígenes locales de desarrollo
+  const allowedOrigins = (process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+  if (process.env.NODE_ENV !== 'production') {
+    allowedOrigins.push('http://localhost:4200', 'http://127.0.0.1:4200', 'http://localhost:3000');
+  }
   app.enableCors({
-    // Orígenes permitidos para realizar peticiones HTTP (Angular en puerto 4200)
-    origin: ['http://localhost:4200', 'http://127.0.0.1:4200'],
+    origin: allowedOrigins.length > 0 ? allowedOrigins : ['http://localhost:4200', 'http://localhost:3000'],
     // Métodos HTTP permitidos en las peticiones desde el frontend
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     // Permite el envío de credenciales y cabeceras de autorización
@@ -84,7 +99,7 @@ async function bootstrap(): Promise<void> {
   // Cierre de la configuración de CORS
   });
 
-  // Define el puerto de escucha leyendo la variable de entorno PORT o usando 3000 por defecto
+  // Aquí defino el puerto de escucha leyendo la variable de entorno PORT o usando 3000 por defecto
   const port = process.env.PORT ?? 3000;
   // Inicia el servidor HTTP escuchando en el puerto configurado
   await app.listen(port);

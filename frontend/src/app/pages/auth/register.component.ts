@@ -44,6 +44,7 @@ import { AuthService } from '../../core/services/auth.service';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/auth/register.component.ts
 export class RegisterComponent {
   private readonly api = inject(ApiService);
   private readonly auth = inject(AuthService);

@@ -101,6 +101,7 @@ import { Animal } from '../../core/models/animal.model';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/detail/detail.component.ts
 export class DetailComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(ApiService);

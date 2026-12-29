@@ -1,43 +1,78 @@
 # En este docker-compose.yml orquesto mi base de datos PostgreSQL 16 y mi aplicación NestJS + Angular
+# Defino los servicios que componen mi arquitectura en contenedores
 services:
+  # Defino el servicio de base de datos PostgreSQL
   db:
+    # Uso la imagen oficial liviana de PostgreSQL 16 sobre Alpine Linux
     image: postgres:16-alpine
+    # Reinicio automáticamente el contenedor salvo que yo lo detenga manualmente
     restart: unless-stopped
+    # Configuro las variables de entorno iniciales de PostgreSQL
     environment:
+      # Defino el usuario administrador de la base de datos
       POSTGRES_USER: postgres
+      # Tomo la contraseña desde .env o uso 1701 como respaldo en entorno local
       POSTGRES_PASSWORD: ${DB_PASSWORD:-1701}
+      # Defino el nombre de la base de datos del proyecto
       POSTGRES_DB: lucky_tesis
+    # Expongo el puerto interno 5432 de PostgreSQL en el puerto 5434 de mi máquina
     ports:
       - "5434:5432"
+    # Conecto volúmenes para persistir los datos y cargar el esquema inicial
     volumes:
+      # Persisto los datos de PostgreSQL en el volumen pgdata
       - pgdata:/var/lib/postgresql/data
+      # Cargo automáticamente mi esquema SQL inicial en modo solo lectura al crear la BD
       - ./database/schema_y_seed.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    # Configuro un chequeo de salud para saber cuándo PostgreSQL está listo para recibir conexiones
     healthcheck:
+      # Ejecuto pg_isready contra el usuario y base de datos configurados
       test: ["CMD-SHELL", "pg_isready -U postgres -d lucky_tesis"]
+      # Verifico el estado cada 10 segundos
       interval: 10s
+      # Espero máximo 5 segundos por respuesta
       timeout: 5s
+      # Reintento hasta 5 veces antes de marcar el servicio como no saludable
       retries: 5
 
+  # Defino el servicio principal de mi aplicación unificada (NestJS + Angular)
   app:
+    # Indico que la imagen se construye desde mi Dockerfile en la raíz
     build:
+      # Uso la raíz del proyecto como contexto de compilación
       context: .
+      # Especifico el archivo Dockerfile a utilizar
       dockerfile: Dockerfile
+    # Reinicio automáticamente la aplicación si ocurre un fallo inesperado
     restart: unless-stopped
+    # Indico que la aplicación debe esperar a que PostgreSQL pase su healthcheck
     depends_on:
       db:
         condition: service_healthy
+    # Paso las variables de entorno necesarias para que NestJS se conecte a PostgreSQL
     environment:
+      # Defino el puerto HTTP donde escucha NestJS
       PORT: 3000
+      # Apunto al nombre del servicio 'db' dentro de la red interna de Docker
       DB_HOST: db
+      # Uso el puerto interno estándar de PostgreSQL en la red de Docker
       DB_PORT: 5432
+      # Defino el usuario de conexión a PostgreSQL
       DB_USER: postgres
+      # Tomo la contraseña desde .env o uso 1701 como respaldo local
       DB_PASSWORD: ${DB_PASSWORD:-1701}
+      # Defino el nombre de la base de datos
       DB_NAME: lucky_tesis
+    # Mapeo el puerto 3000 del contenedor al puerto 3000 de mi equipo
     ports:
       - "3000:3000"
+    # Persisto las imágenes subidas en un volumen dedicado
     volumes:
       - uploads_data:/app/backend/uploads
 
+# Declaro los volúmenes nombrados administrados por Docker
 volumes:
+  # Volumen persistente para los datos de PostgreSQL
   pgdata:
+  # Volumen persistente para los archivos subidos en uploads/
   uploads_data:

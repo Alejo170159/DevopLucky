@@ -65,6 +65,7 @@ import { Animal } from '../../core/models/animal.model';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/admin/manage-pets.component.ts
 export class ManagePetsComponent implements OnInit {
   private readonly api = inject(ApiService);
   animals: Animal[] = [];

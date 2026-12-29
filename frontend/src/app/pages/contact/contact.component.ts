@@ -116,6 +116,7 @@ import { SiteConfig } from '../../core/models/animal.model';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/contact/contact.component.ts
 export class ContactComponent implements OnInit {
   private readonly api = inject(ApiService);
   readonly auth = inject(AuthService);

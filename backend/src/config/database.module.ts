@@ -2,18 +2,19 @@
  * Módulo global de base de datos para NestJS.
  * Exporta DatabaseService para que cualquier módulo de dominio pueda inyectarlo.
  */
-// Importa los decoradores Global y Module desde NestJS
+// Aquí importo los decoradores Global y Module desde NestJS
 import { Global, Module } from '@nestjs/common';
-// Importa el servicio de conexión a PostgreSQL
+// Aquí importo el servicio de conexión a PostgreSQL
 import { DatabaseService } from './database.service';
 
 // @Global() hace que DatabaseService esté disponible en toda la app sin reimportar el módulo
 @Global()
-// Define los proveedores y exportaciones del módulo de base de datos
+// Aquí defino los proveedores y exportaciones del módulo de base de datos
 @Module({
-  // Registra DatabaseService como proveedor de este módulo
+  // Aquí registro DatabaseService como proveedor de este módulo
   providers: [DatabaseService],
-  // Exporta DatabaseService para que otros módulos (Animals, Adoptions, etc.) lo usen
+  // Aquí exporto DatabaseService para que otros módulos (Animals, Adoptions, etc.) lo usen
   exports: [DatabaseService],
 })
+// Aquí defino la clase principal de backend/src/config/database.module.ts
 export class DatabaseModule {}

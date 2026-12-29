@@ -11,4 +11,5 @@ import { NotificationsService } from './notifications.service';
   providers: [NotificationsService],
   exports: [NotificationsService],
 })
+// Aquí defino la clase principal de backend/src/modules/notifications/notifications.module.ts
 export class NotificationsModule {}

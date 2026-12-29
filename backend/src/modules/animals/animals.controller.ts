@@ -16,6 +16,7 @@ import { AnimalsService } from './animals.service';
 import type { Animal } from './animals.service';
 
 @Controller('animals')
+// Aquí defino la clase principal de backend/src/modules/animals/animals.controller.ts
 export class AnimalsController {
   constructor(private readonly animalsService: AnimalsService) {}
 

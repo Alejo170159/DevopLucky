@@ -31,6 +31,7 @@ export interface SiteConfig {
 }
 
 @Injectable()
+// Aquí defino la clase principal de backend/src/modules/site-config/site-config.service.ts
 export class SiteConfigService implements OnModuleInit {
   constructor(private readonly db: DatabaseService) {}
 

@@ -1,12 +1,23 @@
 # En este .dockerignore excluyo carpetas pesadas y secretos para acelerar el build y proteger mis credenciales
+# Excluyo la carpeta de dependencias de la raíz para no copiarla al contexto de Docker
 node_modules
+# Excluyo las dependencias locales del backend porque las instalo limpias dentro del contenedor
 backend/node_modules
+# Excluyo las dependencias locales del frontend para evitar copias innecesarias
 frontend/node_modules
+# Excluyo compilaciones previas de la raíz
 dist
+# Excluyo el compilado local del backend porque lo genero en la etapa de build de Docker
 backend/dist
+# Excluyo el compilado local del frontend porque lo genero en la etapa frontend-builder
 frontend/dist
+# Excluyo el historial de Git para mantener la imagen liviana y segura
 .git
+# Excluyo el archivo .env de la raíz para no filtrar variables sensibles dentro de la imagen
 .env
+# Excluyo el archivo .env del backend por seguridad
 backend/.env
+# Excluyo archivos de registro (logs) locales
 *.log
+# Excluyo la carpeta local de imágenes subidas porque en producción uso un volumen persistente
 backend/uploads

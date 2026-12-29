@@ -91,6 +91,7 @@ interface ChatMessage {
     }
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/shared/components/lucky-assistant/lucky-assistant.component.ts
 export class LuckyAssistantComponent {
   private readonly router = inject(Router);
   open = false;

@@ -64,6 +64,7 @@ import { CommonModule } from '@angular/common';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/shared/components/m3-datepicker/m3-datepicker.component.ts
 export class M3DatePickerComponent implements OnInit {
   @Input() value = '';
   @Output() valueChange = new EventEmitter<string>();

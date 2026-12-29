@@ -3,13 +3,14 @@
  * Me conecto a localhost:5434 (base lucky_tesis) y uso consultas parametrizadas ($1, $2...)
  * para evitar cualquier intento de inyección SQL.
  */
-// Importa el decorador Injectable y el ciclo de vida OnModuleDestroy desde NestJS
+// Aquí importo el decorador Injectable y el ciclo de vida OnModuleDestroy desde NestJS
 import { Injectable, OnModuleDestroy } from '@nestjs/common';
-// Importa Pool y los tipos de resultado desde el driver oficial de PostgreSQL (pg)
+// Aquí importo Pool y los tipos de resultado desde el driver oficial de PostgreSQL (pg)
 import { Pool, QueryResult, QueryResultRow } from 'pg';
 
 // Marca la clase como un servicio inyectable en el contenedor de dependencias de NestJS
 @Injectable()
+// Aquí defino la clase principal de backend/src/config/database.service.ts
 export class DatabaseService implements OnModuleDestroy {
   // Propiedad privada que almacena el pool de conexiones reutilizables a PostgreSQL
   private readonly pool: Pool;

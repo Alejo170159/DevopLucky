@@ -33,6 +33,7 @@ import { ApiService } from '../../core/services/api.service';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/admin/reports.component.ts
 export class ReportsComponent implements OnInit {
   private readonly api = inject(ApiService);
   totalAnimals = 0;

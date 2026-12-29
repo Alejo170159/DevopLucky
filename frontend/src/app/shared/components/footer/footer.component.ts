@@ -29,4 +29,5 @@ import { RouterLink } from '@angular/router';
     </footer>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/shared/components/footer/footer.component.ts
 export class FooterComponent {}

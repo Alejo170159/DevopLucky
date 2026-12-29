@@ -1,4 +1,4 @@
-﻿# En este script de PowerShell realizo un respaldo automático de mi base de datos PostgreSQL
+# En este script de PowerShell realizo un respaldo automático de mi base de datos PostgreSQL
 $fecha = Get-Date -Format "yyyyMMdd_HHmmss"
 New-Item -ItemType Directory -Path "backups" -Force | Out-Null
 $env:PGPASSWORD = if ($env:DB_PASSWORD) { $env:DB_PASSWORD } else { "1701" }

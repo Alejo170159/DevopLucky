@@ -21,6 +21,7 @@ export interface AuthResponse {
 }
 
 @Injectable()
+// Aquí defino la clase principal de backend/src/modules/auth/auth.service.ts
 export class AuthService implements OnModuleInit {
   private readonly salt = 'lucky_tesis_salt_2026';
 

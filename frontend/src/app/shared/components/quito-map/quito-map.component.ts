@@ -32,6 +32,7 @@ import * as L from 'leaflet';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/shared/components/quito-map/quito-map.component.ts
 export class QuitoMapComponent implements AfterViewInit, OnDestroy {
   private readonly http = inject(HttpClient);
   @Output() locationSelected = new EventEmitter<{ address: string; lat: number; lng: number }>();

@@ -1,4 +1,10 @@
 <!-- Contenedor principal de la aplicación Angular -->
+<!-- Barra superior global de progreso animada cuando hay peticiones HTTP activas -->
+@if (loading.isLoading()) {
+  <div class="m3-top-progress" role="progressbar" aria-label="Cargando contenido">
+    <div class="m3-top-progress-bar"></div>
+  </div>
+}
 <!-- Renderiza la barra superior (Top App Bar) de Material Design 3 -->
 <app-header></app-header>
 <!-- Contenedor semántico principal para el contenido dinámico de cada ruta -->

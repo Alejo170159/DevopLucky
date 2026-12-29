@@ -11,4 +11,5 @@ import { AuditController } from './audit.controller';
   providers: [AuditService],
   exports: [AuditService],
 })
+// Aquí defino la clase principal de backend/src/common/services/audit.module.ts
 export class AuditModule {}

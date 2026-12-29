@@ -7,6 +7,7 @@ import type { AdoptionRequest } from './adoptions.service';
 import { AdminGuard } from '../../common/guards/admin.guard';
 
 @Controller('adoptions')
+// Aquí defino la clase principal de backend/src/modules/adoptions/adoptions.controller.ts
 export class AdoptionsController {
   constructor(private readonly adoptionsService: AdoptionsService) {}
 

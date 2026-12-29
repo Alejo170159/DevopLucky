@@ -191,7 +191,7 @@ import { AdoptionRequest, Animal, ContactMessage, Donation, SiteConfig } from '.
           <div class="m3-table-wrapper">
             <table class="m3-table">
               <thead>
-                <tr><th>Donante</th><th>Plan / Tipo</th><th>Monto</th><th>Estado</th><th>Comprobante</th><th>Acciones</th></tr>
+                <tr><th>Donante</th><th>Plan / Tipo</th><th>Monto</th><th>Referencia</th><th>Validación Auto</th><th>Estado</th><th>Comprobante</th><th>Acciones</th></tr>
               </thead>
               <tbody>
                 @for (d of filteredDonations; track d.id) {
@@ -199,6 +199,14 @@ import { AdoptionRequest, Animal, ContactMessage, Donation, SiteConfig } from '.
                     <td style="font-weight:700;">{{ d.donante || 'Anónimo' }}</td>
                     <td>{{ d.plan || d.tipo }}</td>
                     <td style="font-weight:700;">\${{ d.monto }}</td>
+                    <td><code>{{ $any(d).numeroComprobante || d.referencia || 'Sin ref.' }}</code></td>
+                    <td>
+                      @if ($any(d).estadoValidacionAuto === 'valido_preliminar') {
+                        <span class="m3-chip m3-chip-success">✅ Único / Sin duplicar</span>
+                      } @else {
+                        <span class="m3-chip m3-chip-warning">⚠️ Revisar monto/referencia</span>
+                      }
+                    </td>
                     <td><span class="m3-chip m3-chip-warning">{{ d.estado || 'Pendiente de verificación' }}</span></td>
                     <td>
                       <button type="button" (click)="previewItem = d" class="m3-btn-outlined" style="padding:0.3rem 0.75rem;font-size:0.8rem;">Ver</button>
@@ -318,6 +326,7 @@ import { AdoptionRequest, Animal, ContactMessage, Donation, SiteConfig } from '.
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/admin/dashboard.component.ts
 export class AdminDashboardComponent implements OnInit {
   private readonly api = inject(ApiService);
   private readonly router = inject(Router);

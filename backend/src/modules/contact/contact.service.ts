@@ -20,6 +20,7 @@ export interface ContactMessage {
 }
 
 @Injectable()
+// Aquí defino la clase principal de backend/src/modules/contact/contact.service.ts
 export class ContactService implements OnModuleInit {
   constructor(
     private readonly db: DatabaseService,

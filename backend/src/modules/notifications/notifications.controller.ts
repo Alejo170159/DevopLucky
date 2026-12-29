@@ -6,6 +6,7 @@ import { NotificationsService } from './notifications.service';
 import type { NotificationItem } from './notifications.service';
 
 @Controller('notifications')
+// Aquí defino la clase principal de backend/src/modules/notifications/notifications.controller.ts
 export class NotificationsController {
   constructor(private readonly notificationsService: NotificationsService) {}
 

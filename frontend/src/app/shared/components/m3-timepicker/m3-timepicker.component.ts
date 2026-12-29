@@ -85,6 +85,7 @@ import { CommonModule } from '@angular/common';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/shared/components/m3-timepicker/m3-timepicker.component.ts
 export class M3TimePickerComponent implements OnInit {
   @Input() value = '10:00';
   @Output() valueChange = new EventEmitter<string>();

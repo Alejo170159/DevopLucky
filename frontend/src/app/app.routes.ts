@@ -2,44 +2,44 @@
  * Configuración de rutas de la aplicación Angular.
  * Mapea cada vista migrada desde los HTML estáticos a su componente correspondiente.
  */
-// Importa el tipo Routes desde el enrutador de Angular
+// Aquí importo el tipo Routes desde el enrutador de Angular
 import { Routes } from '@angular/router';
-// Importa el componente de la página de inicio
+// Aquí importo el componente de la página de inicio
 import { HomeComponent } from './pages/home/home.component';
-// Importa el componente del catálogo de animales
+// Aquí importo el componente del catálogo de animales
 import { CatalogComponent } from './pages/catalog/catalog.component';
-// Importa el componente de detalle de animal y solicitud de adopción
+// Aquí importo el componente de detalle de animal y solicitud de adopción
 import { DetailComponent } from './pages/detail/detail.component';
-// Importa el componente de inicio de sesión
+// Aquí importo el componente de inicio de sesión
 import { LoginComponent } from './pages/auth/login.component';
-// Importa el componente de registro de usuarios
+// Aquí importo el componente de registro de usuarios
 import { RegisterComponent } from './pages/auth/register.component';
-// Importa el componente de perfil de usuario
+// Aquí importo el componente de perfil de usuario
 import { ProfileComponent } from './pages/profile/profile.component';
-// Importa el componente de donaciones únicas
+// Aquí importo el componente de donaciones únicas
 import { DonationsComponent } from './pages/donations/donations.component';
-// Importa el componente de apadrinamiento mensual
+// Aquí importo el componente de apadrinamiento mensual
 import { SponsorshipComponent } from './pages/sponsorship/sponsorship.component';
-// Importa el componente del blog informativo
+// Aquí importo el componente del blog informativo
 import { BlogComponent } from './pages/blog/blog.component';
-// Importa el componente de historias de éxito
+// Aquí importo el componente de historias de éxito
 import { StoriesComponent } from './pages/stories/stories.component';
-// Importa el componente de contacto y voluntariado
+// Aquí importo el componente de contacto y voluntariado
 import { ContactComponent } from './pages/contact/contact.component';
-// Importa el componente administrador de gestión de mascotas
+// Aquí importo el componente administrador de gestión de mascotas
 import { ManagePetsComponent } from './pages/admin/manage-pets.component';
-// Importa el componente administrador para registrar un nuevo animal
+// Aquí importo el componente administrador para registrar un nuevo animal
 import { AddAnimalComponent } from './pages/admin/add-animal.component';
-// Importa el componente administrador de solicitudes de adopción
+// Aquí importo el componente administrador de solicitudes de adopción
 import { RequestsComponent } from './pages/admin/requests.component';
-// Importa el componente administrador de reportes y estadísticas
+// Aquí importo el componente administrador de reportes y estadísticas
 import { ReportsComponent } from './pages/admin/reports.component';
 import { AdminDashboardComponent } from './pages/admin/dashboard.component';
 import { AnnouncementsComponent } from './pages/announcements/announcements.component';
-// Importa el guard de administrador para proteger las rutas /admin/*
+// Aquí importo el guard de administrador para proteger las rutas /admin/*
 import { adminGuard } from './core/guards/admin.guard';
 
-// Exporta el arreglo de rutas de la aplicación
+// Aquí exporto el arreglo de rutas de la aplicación
 export const routes: Routes = [
   // Ruta raíz que carga la página de inicio
   { path: '', component: HomeComponent },

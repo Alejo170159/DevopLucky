@@ -180,6 +180,7 @@ import { AdoptionRequest, ContactMessage, Donation, NotificationItem } from '../
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/profile/profile.component.ts
 export class ProfileComponent implements OnInit {
   private readonly api = inject(ApiService);
   readonly auth = inject(AuthService);

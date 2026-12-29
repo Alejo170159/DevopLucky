@@ -118,6 +118,7 @@ interface BlogArticle {
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/blog/blog.component.ts
 export class BlogComponent implements OnInit {
   private readonly api = inject(ApiService);
   readonly auth = inject(AuthService);

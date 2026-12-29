@@ -31,6 +31,7 @@ import { BlogPost } from '../../core/models/animal.model';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/stories/stories.component.ts
 export class StoriesComponent implements OnInit {
   private readonly api = inject(ApiService);
   stories: BlogPost[] = [];

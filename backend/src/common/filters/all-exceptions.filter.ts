@@ -5,6 +5,7 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus } from '@nestjs/common';
 
 @Catch()
+// Aquí defino la clase principal de backend/src/common/filters/all-exceptions.filter.ts
 export class AllExceptionsFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost): void {
     // Obtengo el contexto HTTP y el objeto de respuesta

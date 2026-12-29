@@ -20,6 +20,7 @@ export interface AdoptionRequest {
 }
 
 @Injectable()
+// Aquí defino la clase principal de backend/src/modules/adoptions/adoptions.service.ts
 export class AdoptionsService implements OnModuleInit {
   constructor(
     private readonly db: DatabaseService,

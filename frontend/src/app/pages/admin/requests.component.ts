@@ -114,6 +114,7 @@ import { AdoptionRequest } from '../../core/models/animal.model';
     </div>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/pages/admin/requests.component.ts
 export class RequestsComponent implements OnInit {
   private readonly api = inject(ApiService);
   requests: AdoptionRequest[] = [];

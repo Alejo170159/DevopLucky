@@ -18,6 +18,7 @@ export interface NotificationItem {
 }
 
 @Injectable()
+// Aquí defino la clase principal de backend/src/modules/notifications/notifications.service.ts
 export class NotificationsService implements OnModuleInit {
   constructor(private readonly db: DatabaseService) {}
 

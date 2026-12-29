@@ -6,6 +6,7 @@ import { Injectable, OnModuleInit } from '@nestjs/common';
 import { DatabaseService } from '../../config/database.service';
 
 @Injectable()
+// Aquí defino la clase principal de backend/src/common/services/audit.service.ts
 export class AuditService implements OnModuleInit {
   constructor(private readonly db: DatabaseService) {}
 

@@ -7,6 +7,7 @@ import { AppService } from './app.service';
 import { DatabaseService } from './config/database.service';
 
 @Controller()
+// Aquí defino la clase principal de backend/src/app.controller.ts
 export class AppController {
   // Inyecto mi servicio raíz y mi servicio de base de datos
   constructor(

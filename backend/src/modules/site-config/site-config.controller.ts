@@ -10,6 +10,7 @@ import type { SiteConfig } from './site-config.service';
 import { AdminGuard } from '../../common/guards/admin.guard';
 
 @Controller('site-config')
+// Aquí defino la clase principal de backend/src/modules/site-config/site-config.controller.ts
 export class SiteConfigController {
   constructor(private readonly siteConfigService: SiteConfigService) {}
 

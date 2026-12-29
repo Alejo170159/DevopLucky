@@ -9,4 +9,5 @@ import { AuthService } from './auth.service';
   controllers: [AuthController],
   providers: [AuthService],
 })
+// Aquí defino la clase principal de backend/src/modules/auth/auth.module.ts
 export class AuthModule {}

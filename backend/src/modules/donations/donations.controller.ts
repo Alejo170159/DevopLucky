@@ -7,6 +7,7 @@ import type { Donation, DonationStatus } from './donations.service';
 import { AdminGuard } from '../../common/guards/admin.guard';
 
 @Controller('donations')
+// Aquí defino la clase principal de backend/src/modules/donations/donations.controller.ts
 export class DonationsController {
   constructor(private readonly donationsService: DonationsService) {}
 

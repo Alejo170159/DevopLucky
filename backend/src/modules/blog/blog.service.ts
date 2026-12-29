@@ -13,6 +13,7 @@ export interface BlogPost {
 }
 
 @Injectable()
+// Aquí defino la clase principal de backend/src/modules/blog/blog.service.ts
 export class BlogService {
   private posts: BlogPost[] = [
     {

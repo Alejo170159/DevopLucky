@@ -9,4 +9,5 @@ import { ContactService } from './contact.service';
   controllers: [ContactController],
   providers: [ContactService],
 })
+// Aquí defino la clase principal de backend/src/modules/contact/contact.module.ts
 export class ContactModule {}

@@ -115,6 +115,7 @@ import { NotificationItem } from '../../../core/models/animal.model';
     </header>
   `,
 })
+// Aquí defino la clase principal de frontend/src/app/shared/components/header/header.component.ts
 export class HeaderComponent implements OnInit {
   readonly auth = inject(AuthService);
   private readonly api = inject(ApiService);

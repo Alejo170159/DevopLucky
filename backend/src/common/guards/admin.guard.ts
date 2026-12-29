@@ -5,6 +5,7 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from '@nestjs/common';
 
 @Injectable()
+// Aquí defino la clase principal de backend/src/common/guards/admin.guard.ts
 export class AdminGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     // Extraigo la petición HTTP actual y reviso la cabecera Authorization
